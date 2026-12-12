@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>andrwdoedit – Video Editor</title>
+<meta name="claude:search" content="Minimal portfolio website for a video editor. A looping showreel sits at the top, followed by a clean grid of muted looping video previews that open full size on click. Modern, spacious, light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#fafafa;--text:#111216;--muted:#6b7080;--line:#e4e6ec;--card:#eceef3;--acc:#2f4bff;--onacc:#fff;
+  --f:"Manrope","Helvetica Neue",Arial,sans-serif;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d0e11;--text:#f1f2f5;--muted:#8b90a0;--line:#23252d;--card:#171920;--acc:#6f84ff;--onacc:#0d0e11;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0d0e11;--text:#f1f2f5;--muted:#8b90a0;--line:#23252d;--card:#171920;--acc:#6f84ff;--onacc:#0d0e11;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--f)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+nav a{margin-left:28px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--text)}
+h1{font:800 clamp(44px,8.5vw,112px)/.98 var(--f);letter-spacing:-.035em;margin:56px 0 20px;max-width:12ch}
+.lede{color:var(--muted);max-width:46ch;font-size:19px;margin:0 0 48px}
+.vid{position:relative;overflow:hidden;background:var(--card);border-radius:20px;aspect-ratio:16/9}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;background:linear-gradient(120deg,var(--card),color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card));background-size:200% 100%;animation:sh 6s linear infinite;display:grid;place-items:center;color:var(--muted);font-size:15px}
+@keyframes sh{to{background-position:-200% 0}}
+.reel{margin-bottom:24px}.reel2{margin-bottom:112px}
+h2{font:800 clamp(30px,4.5vw,52px)/1.05 var(--f);letter-spacing:-.03em;margin:0 0 32px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.chip{font:600 15px var(--f);background:none;color:var(--muted);border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+.card{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.card{flex:16 1 0;min-width:0}.card.v{flex:9 1 0}.card.v .vid{aspect-ratio:9/16}
+.card .vid{border-radius:16px;transition:transform .25s}
+.card:hover .vid{transform:scale(.985)}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.meta b{font-weight:600}
+.meta span{color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin:128px 0;align-items:start}
+.about p{color:var(--muted);font-size:19px;max-width:44ch;margin:0}
+.about ul{list-style:none;margin:0;padding:0}
+.about li{padding:16px 0;border-top:1px solid var(--line);font-weight:600;font-size:20px}
+.about li:last-child{border-bottom:1px solid var(--line)}
+.contact{padding:72px 0 88px;text-align:center}
+.contact h2{margin:0 auto 32px;max-width:14ch}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);font-weight:600;text-decoration:none;padding:16px 32px;border-radius:99px}
+.social{margin:32px 0 0}.social a{color:var(--muted);font-weight:600;text-decoration:none}.social a:hover{color:var(--text)}
+dialog{width:min(1100px,94vw);border:0;border-radius:20px;background:var(--bg);color:var(--text);padding:0;overflow:hidden}
+dialog::backdrop{background:rgba(5,6,9,.82)}
+.stage{aspect-ratio:16/9;background:#000;position:relative}
+.stage video{width:100%;height:100%}
+.stage .ph{color:#9aa0b0}
+.dinfo{padding:18px 24px;display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.dinfo h3{margin:0;font-size:22px;font-weight:800}
+.dinfo p{margin:2px 0 0;color:var(--muted)}
+.x{background:var(--card);color:var(--text);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;font:600 15px var(--f)}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}.card{flex:1 1 100%}.card.v{flex:1 1 calc(50% - 8px)}.about{grid-template-columns:1fr;gap:32px;margin:80px 0}nav a{margin-left:18px}.vid{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.ph{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">andrwdoedit</a>
+    <nav><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="top">
+    <h1>I edit bangers.</h1>
+    <div class="vid reel" id="reel"></div>
+    <div class="vid reel2" id="reel2"></div>
+
+    <section id="work">
+      <h2>Work</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Let’s create something together.</h2>
+      <a class="btn" href="mailto:hoandoedit49@gmail.com">Email me</a>
+      <p class="social"><a href="https://www.instagram.com/andrwdoedit/" target="_blank" rel="noopener">Instagram @andrwdoedit</a></p>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div class="stage" id="stage"></div>
+  <div class="dinfo"><button class="x" id="close">Close</button></div>
+</dialog>
+
+<script>
+// Put your video file paths in src (mp4/webm). Every preview plays muted and loops.
+var REEL={src:"videos/jeffrey.mp4"};
+var P=[
+ {v:1,src:"videos/bryan.mp4"},
+ {v:1,src:"videos/chris.mp4"},
+ {v:1,src:"videos/clip5.mp4"},
+ {v:1,src:"videos/clip6.mp4"}
+];
+var $=function(i){return document.getElementById(i)};
+function media(el,src,sound){
+  el.innerHTML="";
+  if(src){var v=document.createElement("video");v.src=src;v.loop=true;v.playsInline=true;v.preload="metadata";
+    if(sound){v.controls=true;v.autoplay=true}else{v.muted=true;v.setAttribute("muted","");v.dataset.auto="1"}
+    el.appendChild(v)}
+  else{var d=document.createElement("div");d.className="ph";el.appendChild(d)}
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+  if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{threshold:.25});
+function watch(){document.querySelectorAll("video[data-auto]").forEach(function(v){io.observe(v)})}
+media($("reel"),REEL.src);media($("reel2"),"videos/dominate.mp4");
+
+var cats=["All"].concat(P.map(function(p){return p.k}).filter(function(v,i,a){return a.indexOf(v)===i})),cur="All";
+function render(){
+  $("grid").innerHTML="";
+  P.forEach(function(p){if(cur!=="All"&&p.k!==cur)return;
+    var b=document.createElement("button");b.className="card"+(p.v?" v":"");
+    var v=document.createElement("div");v.className="vid";media(v,p.src);
+    b.appendChild(v);b.onclick=function(){openP(p)};$("grid").appendChild(b)});
+  watch();
+}
+function openP(p){
+  media($("stage"),p.src,true);
+  $("dlg").showModal();
+}
+function shut(){var v=$("stage").querySelector("video");if(v)v.pause();$("dlg").close()}
+$("close").onclick=shut;
+$("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))shut()});
+render();watch();
+</script>
+</body>
+</html>
